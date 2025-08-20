@@ -80,26 +80,6 @@ const FloatingOrbs: React.FC<{ count?: number; colors?: string[] }> = ({
   );
 };
 
-// Animated grid background
-const AnimatedGrid: React.FC = () => {
-  const frame = useCurrentFrame();
-  const gridOpacity = interpolate(frame, [0, 60], [0, 0.1]);
-
-  return (
-    <div
-      className="absolute inset-0"
-      style={{
-        backgroundImage: `
-          linear-gradient(rgba(255,255,255,${gridOpacity}) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255,255,255,${gridOpacity}) 1px, transparent 1px)
-        `,
-        backgroundSize: "50px 50px",
-        transform: `translate(${Math.sin(frame * 0.01) * 10}px, ${Math.cos(frame * 0.01) * 10}px)`,
-      }}
-    />
-  );
-};
-
 // Enhanced Title Frame Component
 const TitleFrame: React.FC = () => {
   const frame = useCurrentFrame();
@@ -136,7 +116,6 @@ const TitleFrame: React.FC = () => {
           "bg-violet-500",
         ]}
       />
-      <AnimatedGrid />
 
       <div className="flex items-center justify-center h-full relative z-10">
         <div className="text-center px-8 max-w-6xl">
@@ -593,26 +572,33 @@ const CallToActionFrame: React.FC = () => {
 const AIVideoComposition: React.FC = () => {
   return (
     <div>
-      <Sequence from={0} durationInFrames={140}>
+      {/* Title Screen */}
+      <Sequence from={0} durationInFrames={140 + 90}>
         <TitleFrame />
       </Sequence>
-      <Sequence from={140} durationInFrames={140}>
+
+      {/* Problem Screen */}
+      <Sequence from={230} durationInFrames={140 + 90}>
         <ProblemFrame />
       </Sequence>
 
-      <Sequence from={280} durationInFrames={140}>
+      {/* Solution Screen */}
+      <Sequence from={460} durationInFrames={140 + 90}>
         <SolutionFrame />
       </Sequence>
 
-      <Sequence from={420} durationInFrames={160}>
+      {/* Features Screen */}
+      <Sequence from={690} durationInFrames={160 + 90}>
         <FeaturesFrame />
       </Sequence>
 
-      <Sequence from={580} durationInFrames={130}>
+      {/* Results Screen */}
+      <Sequence from={940} durationInFrames={130 + 90}>
         <ResultsFrame />
       </Sequence>
 
-      <Sequence from={710} durationInFrames={170}>
+      {/* Call To Action Screen */}
+      <Sequence from={1160} durationInFrames={170 + 90}>
         <CallToActionFrame />
       </Sequence>
     </div>
